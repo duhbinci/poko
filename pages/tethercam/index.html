@@ -11,7 +11,8 @@
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a13);--ink:light-dark(#10261a,#e6f3eb);--soft:light-dark(#4a6154,#a3bbae);--line:light-dark(#cfe3d7,#254434);--link:light-dark(#14713f,#5fd596)}
+:root{color-scheme:light dark;--bg:#fff;--ink:#10261a;--soft:#4a6154;--line:#cfe3d7;--link:#14713f}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1a13;--ink:#e6f3eb;--soft:#a3bbae;--line:#254434;--link:#5fd596}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 header{background:linear-gradient(#1f8f54,#115f37);color:#fff;text-align:center;padding:max(48px,env(safe-area-inset-top)) 20px 48px}
@@ -22,13 +23,15 @@ header p{margin:0 auto;max-width:30em}
 a.button{display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 20px;border-radius:14px;font-weight:600;text-decoration:none;color:#fff;border:1.5px solid #fffb}
 a.main{background:#fff;color:#0f5631;border-color:#fff}
 a:focus-visible{outline:3px solid #ffd84d;outline-offset:3px}
-header small{font-size:15px}
+header small{font-size:15px}a.jump{color:#fff}
 main{max-width:720px;margin:0 auto;padding:40px 20px 56px}
 h2{font-size:24px;line-height:1.2;margin:40px 0 12px}
 h2:first-child{margin-top:0}
 .apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .apps a{display:flex;align-items:center;justify-content:center;min-height:48px;border:1.5px solid var(--line);border-radius:12px;color:var(--link);font-weight:600;text-decoration:none}
-p,ul,ol{margin:0 0 14px}ul,ol{padding-left:1.3em}li{margin-bottom:6px}
+main a.download{display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 20px;border-radius:14px;background:#14713f;color:#fff;font-weight:600;text-decoration:none;margin-bottom:14px}
+.apps a{text-align:center}
+p,ul,ol{margin:0 0 14px}p.after{margin-top:14px}ul,ol{padding-left:1.3em}li{margin-bottom:6px}
 main a{color:var(--link)}
 code{font-size:15px;overflow-wrap:anywhere}
 figure{margin:40px 0 0}figure img{max-width:100%;height:auto;display:block;border-radius:10px}
@@ -42,7 +45,7 @@ figcaption{color:var(--soft);font-size:15px;margin-top:8px}
     <a class="button main" id="trollstore" href="apple-magnifier://install?url=https://github.com/duhbinci/tethercam/releases/latest/download/Tethercam.tipa">Open in TrollStore</a>
     <a class="button" id="altstore" href="altstore://source?url=https://poko.kshitizwagle.com.np/apple">Add to AltStore</a>
   </div>
-  <small>iOS 16 or later</small>
+  <small>iOS 16 or later. <a class="jump" href="#computer">Get the Windows app</a></small>
 </header>
 <main>
   <h2>Jailbroken</h2>
@@ -57,8 +60,17 @@ figcaption{color:var(--soft);font-size:15px;margin-top:8px}
     <li>In TrollStore, go to Settings and turn on <b>URL Scheme Enabled</b>.</li>
     <li>Or <a href="https://github.com/duhbinci/tethercam/releases/latest/download/Tethercam.tipa">download the .tipa</a> and share it to TrollStore.</li>
   </ol>
-  <h2>On your computer</h2>
-  <p>Tethercam also needs its Windows or Linux app. Get it from the <a href="https://github.com/duhbinci/tethercam/releases/latest">latest release</a>, and see the <a href="https://github.com/duhbinci/tethercam/blob/main/docs/USER_GUIDE.md">user guide</a> to set it up.</p>
+  <h2 id="computer">On your computer</h2>
+  <p>Tethercam also needs its app on your PC. Open this page there, or send yourself the link.</p>
+  <a class="download" id="windows" href="{{asset:duhbinci/tethercam:-x64.msi}}">Download for Windows 11</a>
+  <p>Install <a href="https://apps.microsoft.com/detail/9np83lwlpz9k">Apple Devices</a> from the Microsoft Store first. Tethercam needs it to talk to the iPhone.</p>
+  <p>Linux (beta):</p>
+  <div class="apps">
+    <a href="{{asset:duhbinci/tethercam:-ubuntu26.04-amd64.deb}}">Ubuntu 26.04</a>
+    <a href="{{asset:duhbinci/tethercam:-ubuntu24.04-amd64.deb}}">Ubuntu 24.04</a>
+    <a href="{{asset:duhbinci/tethercam:-fedora-x86_64.rpm}}">Fedora</a>
+  </div>
+  <p class="after">Version {{version:duhbinci/tethercam}}. Setup steps are in the <a href="https://github.com/duhbinci/tethercam/blob/main/docs/USER_GUIDE.md">user guide</a>.</p>
   <figure>
     <img src="windows-app.png" alt="The Tethercam window on Windows, showing a live 1080p test pattern with lens, mirror, rotate and quality controls" loading="lazy">
     <figcaption>The Windows app. <a href="https://github.com/duhbinci/tethercam">Source on GitHub</a></figcaption>

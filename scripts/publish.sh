@@ -86,4 +86,5 @@ python3 "$ROOT/scripts/build-ios-repo.py" "$SITE"
 # Homepage, app pages such as /tethercam/, and the icons they use
 cp -R "$ROOT/pages/." "$SITE/"
 cp -R "$ROOT/altstore/icons" "$SITE/icons"
+python3 "$ROOT/scripts/fill-downloads.py" "$SITE"
 echo "site/ ready"

@@ -11,7 +11,8 @@
 <link rel="icon" href="/icons/poko.png">
 <link rel="apple-touch-icon" href="/icons/poko.png">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1a100b);--ink:light-dark(#2e150a,#f8e9e1);--soft:light-dark(#77513f,#c9a796);--line:light-dark(#f0d5c7,#48291b);--link:light-dark(#b03c0c,#ff9a68)}
+:root{color-scheme:light dark;--bg:#fff;--ink:#2e150a;--soft:#77513f;--line:#f0d5c7;--link:#b03c0c}
+@media (prefers-color-scheme:dark){:root{--bg:#1a100b;--ink:#f8e9e1;--soft:#c9a796;--line:#48291b;--link:#ff9a68}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 header{background:linear-gradient(#c94a14,#a83a0c);color:#fff;text-align:center;padding:max(44px,env(safe-area-inset-top)) 20px 44px}
@@ -53,7 +54,7 @@ dl{margin:0}dt{font-weight:600;margin-top:12px}dd{margin:0}
   <section class="app">
     <img src="/icons/tethercam.png" alt="" width="68" height="68">
     <div><h3>Tethercam</h3><p>Use your iPhone as a webcam on Windows and Linux.</p></div>
-    <div><a class="troll" href="apple-magnifier://install?url=https://github.com/duhbinci/tethercam/releases/latest/download/Tethercam.tipa">Open in TrollStore</a> <a href="/tethercam/">More about Tethercam</a></div>
+    <div><a class="troll" href="apple-magnifier://install?url=https://github.com/duhbinci/tethercam/releases/latest/download/Tethercam.tipa">Open in TrollStore</a> <a href="/tethercam/#computer">Get the Windows app</a> <a href="/tethercam/">About</a></div>
   </section>
   <section class="app">
     <img src="/icons/ninja-links.png" alt="" width="68" height="68">
