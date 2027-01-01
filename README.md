@@ -66,7 +66,7 @@ To add an app, add an entry to `altstore/apps.json` and its icon to `altstore/ic
 
 ## iPhone apps (Sileo, Zebra, Cydia, TrollStore)
 
-On a jailbroken iPhone, add `https://poko.kshitizwagle.com.np` as a source. The apps need iOS 16 or later.
+On a jailbroken iPhone, add `https://poko.kshitizwagle.com.np` as a source. Tethercam needs iOS 15 or later, Ninja Links iOS 16.
 With TrollStore, open the `.tipa` from the app's latest GitHub release.
 
 Each app repo's release has a `.deb` per jailbreak type: `iphoneos-arm` (rootful), `iphoneos-arm64` (rootless)
