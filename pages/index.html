@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Poko</title>
+<meta name="description" content="iPhone apps for TrollStore, AltStore, Sileo, Zebra and Cydia, plus Linux package repos.">
+<meta name="theme-color" content="#d9531a">
+<meta property="og:title" content="Poko">
+<meta property="og:description" content="iPhone apps for TrollStore, AltStore, Sileo, Zebra and Cydia.">
+<meta property="og:image" content="https://poko.kshitizwagle.com.np/icons/poko.png">
+<link rel="icon" href="/icons/poko.png">
+<link rel="apple-touch-icon" href="/icons/poko.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a100b);--ink:light-dark(#2e150a,#f8e9e1);--soft:light-dark(#77513f,#c9a796);--line:light-dark(#f0d5c7,#48291b);--link:light-dark(#b03c0c,#ff9a68)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(#c94a14,#a83a0c);color:#fff;text-align:center;padding:max(44px,env(safe-area-inset-top)) 20px 44px}
+header img{width:124px;height:124px;border-radius:28px;box-shadow:0 10px 30px #0005;display:block;margin:0 auto 18px}
+h1{font-size:44px;line-height:1.05;margin:0 0 8px;letter-spacing:-.02em}
+header p{margin:0 auto;max-width:30em}
+.stores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:380px;margin:24px auto 18px}
+.stores a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:13px;background:#fff;color:#9a340a;font-weight:600;text-decoration:none}
+header small{font-size:15px}
+code{font-size:15px;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #ffd84d;outline-offset:3px}
+main{max-width:720px;margin:0 auto;padding:36px 20px 56px}
+h2{font-size:24px;line-height:1.2;margin:44px 0 12px}h2:first-child{margin-top:0}
+h3{font-size:19px;line-height:1.25;margin:0}
+p{margin:0 0 14px}
+main a{color:var(--link)}
+.app{display:grid;grid-template-columns:68px minmax(0,1fr);gap:4px 16px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.app img{width:68px;height:68px;border-radius:15px}
+.app p{margin:2px 0 0;color:var(--soft);font-size:16px}
+.app div+div{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:12px}
+main a.troll{display:flex;align-items:center;justify-content:center;min-height:46px;padding:8px 20px;border-radius:12px;background:#b03c0c;color:#fff;font-weight:600;text-decoration:none}
+.note{margin-top:16px;color:var(--soft);font-size:16px}
+dl{margin:0}dt{font-weight:600;margin-top:12px}dd{margin:0}
+</style>
+<header>
+  <img src="/icons/poko.png" alt="" width="124" height="124">
+  <h1>Poko</h1>
+  <p>Free iPhone apps. Add the source to your app store:</p>
+  <div class="stores">
+    <a href="sileo://source/https://poko.kshitizwagle.com.np">Sileo</a>
+    <a href="zbra://sources/add/https://poko.kshitizwagle.com.np">Zebra</a>
+    <a href="cydia://url/https://cydia.saurik.com/api/share#?source=https://poko.kshitizwagle.com.np">Cydia</a>
+    <a href="altstore://source?url=https://poko.kshitizwagle.com.np/apple">AltStore</a>
+  </div>
+  <small>iOS 16 or later</small>
+</header>
+<main>
+  <h2>Apps</h2>
+  <section class="app">
+    <img src="/icons/tethercam.png" alt="" width="68" height="68">
+    <div><h3>Tethercam</h3><p>Use your iPhone as a webcam on Windows and Linux.</p></div>
+    <div><a class="troll" href="apple-magnifier://install?url=https://github.com/duhbinci/tethercam/releases/latest/download/Tethercam.tipa">Open in TrollStore</a> <a href="/tethercam/">More about Tethercam</a></div>
+  </section>
+  <section class="app">
+    <img src="/icons/ninja-links.png" alt="" width="68" height="68">
+    <div><h3>Ninja Links</h3><p>Scan and keep your Social Stream and VDO.Ninja links.</p></div>
+    <div><a class="troll" href="apple-magnifier://install?url=https://github.com/duhbinci/ninja-links/releases/latest/download/NinjaLinks.tipa">Open in TrollStore</a></div>
+  </section>
+  <p class="note">TrollStore button not working? Turn on <b>URL Scheme Enabled</b> in TrollStore's settings.</p>
+  <h2>Add the source by hand</h2>
+  <dl>
+    <dt>Sileo, Zebra, Cydia</dt><dd><code>https://poko.kshitizwagle.com.np</code></dd>
+    <dt>AltStore</dt><dd><code>https://poko.kshitizwagle.com.np/apple</code></dd>
+  </dl>
+  <h2>Linux packages</h2>
+  <p>Repos for apt, dnf, zypper, pacman and apk. There are no apps in them yet. Setup steps are in the <a href="https://github.com/duhbinci/poko#readme">README</a>, and the signing key is <a href="/keys/repo.asc">repo.asc</a>.</p>
+</main>
+</html>

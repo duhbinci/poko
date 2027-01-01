@@ -83,37 +83,7 @@ cp "$ROOT/altstore/source.json" "$SITE/apple"
 # Jailbreak repo (Sileo, Zebra, Cydia) at the root of the host, from the .debs on the apps' GitHub releases
 python3 "$ROOT/scripts/build-ios-repo.py" "$SITE"
 
-# App pages, such as /tethercam/
+# Homepage, app pages such as /tethercam/, and the icons they use
 cp -R "$ROOT/pages/." "$SITE/"
-
-# Landing page listing every source on this host
-cat > "$SITE/index.html" <<'EOT'
-<!doctype html>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width">
-<title>Poko</title>
-<h1>Poko</h1>
-<h2>Linux packages</h2>
-<p>Add the repo for your distro. Public signing keys are in <a href="keys/">keys/</a>.</p>
-<ul>
-  <li>APT (Ubuntu, Debian): <code>https://poko.kshitizwagle.com.np/apt</code></li>
-  <li>DNF / Zypper (Fedora, RHEL, openSUSE): <code>https://poko.kshitizwagle.com.np/rpm/$basearch/</code></li>
-  <li>Pacman (Arch): <code>https://poko.kshitizwagle.com.np/arch/$arch</code></li>
-  <li>APK (Alpine): <code>https://poko.kshitizwagle.com.np/alpine/x86_64</code></li>
-</ul>
-<h2>iPhone apps (AltStore)</h2>
-<p>In AltStore, go to Browse &rsaquo; Sources &rsaquo; + and add <code>https://poko.kshitizwagle.com.np/apple</code>.</p>
-<h2>iPhone apps (Sileo, Zebra, Cydia)</h2>
-<p>Add <code>https://poko.kshitizwagle.com.np</code> as a source, or open it in
-<a href="sileo://source/https://poko.kshitizwagle.com.np">Sileo</a>,
-<a href="zbra://sources/add/https://poko.kshitizwagle.com.np">Zebra</a> or
-<a href="cydia://url/https://cydia.saurik.com/api/share#?source=https://poko.kshitizwagle.com.np">Cydia</a>.
-The apps need iOS 16 or later.</p>
-<h2>iPhone apps (TrollStore)</h2>
-<ul>
-  <li><a href="apple-magnifier://install?url=https://github.com/duhbinci/tethercam/releases/latest/download/Tethercam.tipa">Open Tethercam in TrollStore</a> (<a href="tethercam/">about</a>)</li>
-  <li><a href="apple-magnifier://install?url=https://github.com/duhbinci/ninja-links/releases/latest/download/NinjaLinks.tipa">Open Ninja Links in TrollStore</a></li>
-</ul>
-<p>These links need the URL scheme turned on in TrollStore's settings.</p>
-EOT
+cp -R "$ROOT/altstore/icons" "$SITE/icons"
 echo "site/ ready"
