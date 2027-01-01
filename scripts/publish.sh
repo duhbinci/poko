@@ -83,6 +83,9 @@ cp "$ROOT/altstore/source.json" "$SITE/apple"
 # Jailbreak repo (Sileo, Zebra, Cydia) at the root of the host, from the .debs on the apps' GitHub releases
 python3 "$ROOT/scripts/build-ios-repo.py" "$SITE"
 
+# App pages, such as /tethercam/
+cp -R "$ROOT/pages/." "$SITE/"
+
 # Landing page listing every source on this host
 cat > "$SITE/index.html" <<'EOT'
 <!doctype html>
@@ -108,8 +111,8 @@ cat > "$SITE/index.html" <<'EOT'
 The apps need iOS 16 or later.</p>
 <h2>iPhone apps (TrollStore)</h2>
 <ul>
-  <li><a href="apple-magnifier://install?url=https://github.com/duhbinci/tethercam/releases/latest/download/Tethercam.tipa">Install Tethercam</a></li>
-  <li><a href="apple-magnifier://install?url=https://github.com/duhbinci/ninja-links/releases/latest/download/NinjaLinks.tipa">Install Ninja Links</a></li>
+  <li><a href="apple-magnifier://install?url=https://github.com/duhbinci/tethercam/releases/latest/download/Tethercam.tipa">Open Tethercam in TrollStore</a> (<a href="tethercam/">about</a>)</li>
+  <li><a href="apple-magnifier://install?url=https://github.com/duhbinci/ninja-links/releases/latest/download/NinjaLinks.tipa">Open Ninja Links in TrollStore</a></li>
 </ul>
 <p>These links need the URL scheme turned on in TrollStore's settings.</p>
 EOT
