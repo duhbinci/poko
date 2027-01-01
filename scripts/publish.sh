@@ -80,12 +80,16 @@ fi
 # Served at /apple as JSON. The icons are linked by absolute GitHub raw URLs, so they aren't copied here.
 cp "$ROOT/altstore/source.json" "$SITE/apple"
 
+# Jailbreak repo (Sileo, Zebra, Cydia) at the root of the host, from the .debs on the apps' GitHub releases
+python3 "$ROOT/scripts/build-ios-repo.py" "$SITE"
+
 # Landing page listing every source on this host
 cat > "$SITE/index.html" <<'EOT'
 <!doctype html>
 <meta charset="utf-8">
-<title>kshitizwagle repositories</title>
-<h1>kshitizwagle repositories</h1>
+<meta name="viewport" content="width=device-width">
+<title>Poko</title>
+<h1>Poko</h1>
 <h2>Linux packages</h2>
 <p>Add the repo for your distro. Public signing keys are in <a href="keys/">keys/</a>.</p>
 <ul>
@@ -96,5 +100,17 @@ cat > "$SITE/index.html" <<'EOT'
 </ul>
 <h2>iPhone apps (AltStore)</h2>
 <p>In AltStore, go to Browse &rsaquo; Sources &rsaquo; + and add <code>https://poko.kshitizwagle.com.np/apple</code>.</p>
+<h2>iPhone apps (Sileo, Zebra, Cydia)</h2>
+<p>Add <code>https://poko.kshitizwagle.com.np</code> as a source, or open it in
+<a href="sileo://source/https://poko.kshitizwagle.com.np">Sileo</a>,
+<a href="zbra://sources/add/https://poko.kshitizwagle.com.np">Zebra</a> or
+<a href="cydia://url/https://cydia.saurik.com/api/share#?source=https://poko.kshitizwagle.com.np">Cydia</a>.
+The apps need iOS 16 or later.</p>
+<h2>iPhone apps (TrollStore)</h2>
+<ul>
+  <li><a href="apple-magnifier://install?url=https://github.com/duhbinci/tethercam/releases/latest/download/Tethercam.tipa">Install Tethercam</a></li>
+  <li><a href="apple-magnifier://install?url=https://github.com/duhbinci/ninja-links/releases/latest/download/NinjaLinks.tipa">Install Ninja Links</a></li>
+</ul>
+<p>These links need the URL scheme turned on in TrollStore's settings.</p>
 EOT
 echo "site/ ready"

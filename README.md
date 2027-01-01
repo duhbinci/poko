@@ -57,12 +57,21 @@ In AltStore, go to Browse › Sources › + and add `https://poko.kshitizwagle.c
 
 | App | Repo |
 |-----|------|
-| Tethercam: iPhone as a Windows webcam over USB | [kshitizwagle/tethercam](https://github.com/kshitizwagle/tethercam) |
-| Ninja Links: scan and keep Social Stream and VDO.Ninja links | [kshitizwagle/ninja-links](https://github.com/kshitizwagle/ninja-links) |
+| Tethercam: iPhone as a Windows webcam over USB | [duhbinci/tethercam](https://github.com/duhbinci/tethercam) |
+| Ninja Links: scan and keep Social Stream and VDO.Ninja links | [duhbinci/ninja-links](https://github.com/duhbinci/ninja-links) |
 
 Each app repo publishes an unsigned IPA as a GitHub release. `altstore/apps.json` lists the apps, and
 `altstore/scripts/build_source.py` (run hourly by `altstore/update.yml`) writes `altstore/source.json` from those releases.
 To add an app, add an entry to `altstore/apps.json` and its icon to `altstore/icons/`.
+
+## iPhone apps (Sileo, Zebra, Cydia, TrollStore)
+
+On a jailbroken iPhone, add `https://poko.kshitizwagle.com.np` as a source. The apps need iOS 16 or later.
+With TrollStore, open the `.tipa` from the app's latest GitHub release.
+
+Each app repo's release has a `.deb` per jailbreak type: `iphoneos-arm` (rootful), `iphoneos-arm64` (rootless)
+and `iphoneos-arm64e` (RootHide). `scripts/build-ios-repo.py` downloads them for every app in
+`altstore/apps.json` and writes the repo index at the root of the site.
 
 ## Repository layout
 
@@ -88,5 +97,5 @@ It needs these repository secrets:
 - `GPG_KEY_ID`: the key ID for that key.
 - `ALPINE_PRIVATE_KEY`: the RSA private key for apk signing. Its public half is in `keys/pkgrepo.rsa.pub`.
 
-GitHub Pages serves `poko.kshitizwagle.com.np` through a CNAME record that points to `kshitizwagle.github.io`.
+GitHub Pages serves `poko.kshitizwagle.com.np` through a CNAME record that points to `duhbinci.github.io`.
 The record is set to DNS only, not proxied through Cloudflare.

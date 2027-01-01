@@ -34,6 +34,7 @@ jobs:
           GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
           ALPINE_KEY: ${{ runner.temp }}/pkgrepo.rsa
           APK_PUBLIC_KEY: keys/pkgrepo.rsa.pub
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           printf '%s' "$GPG_PRIVATE_KEY" | gpg --batch --import
           # The key is passphrase-protected. Let gpg-agent take the passphrase from us

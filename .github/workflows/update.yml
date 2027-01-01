@@ -19,6 +19,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
+  actions: write
   contents: write
 
 jobs:
@@ -30,7 +31,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 altstore/scripts/build_source.py
-      - name: Commit if changed
+      - name: Commit and deploy if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git diff --quiet -- altstore/source.json && { echo "No change"; exit 0; }
           git config user.name "github-actions[bot]"
@@ -38,3 +41,5 @@ jobs:
           git add altstore/source.json
           git commit -m "Update source.json"
           git push
+          # Pushes made with GITHUB_TOKEN don't start other workflows, so start the Pages deploy here.
+          gh workflow run release.yml --ref main
